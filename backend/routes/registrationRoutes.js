@@ -1,0 +1,1 @@
+import {Router} from 'express'; import * as c from '../controllers/registrationController.js'; import {protect,adminOnly} from '../middleware/auth.js'; const r=Router();r.post('/',protect,c.register);r.get('/my',protect,c.mine);r.delete('/:id',protect,c.cancel);r.get('/event/:eventId',protect,adminOnly,c.eventRegistrations);r.get('/',protect,adminOnly,c.all);export default r;

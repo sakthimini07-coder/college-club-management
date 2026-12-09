@@ -1,0 +1,1 @@
+import {Router} from 'express'; import * as c from '../controllers/membershipController.js'; import {protect,adminOnly} from '../middleware/auth.js'; const r=Router();r.post('/',protect,c.join);r.get('/my',protect,c.mine);r.delete('/:id',protect,c.leave);r.get('/club/:clubId',protect,adminOnly,c.clubMembers);r.get('/',protect,adminOnly,c.all);export default r;
